@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aarohi</title>
+<style>
+:root{--pink:#f7a8c4;--deep:#c94f83;--cream:#fff8fb;--ink:#74344f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#ffeaf2 45%,#fbd3e2 100%);overflow-x:hidden}
+main{max-width:720px;margin:auto;padding:28px 18px 50px;text-align:center}
+.flower{position:fixed;top:-30px;font-size:22px;opacity:.65;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#ad5a7b;margin-top:24px}
+h1{font-size:clamp(38px,9vw,66px);line-height:1.05;margin:12px 0;color:#bd4c7b}
+.subtitle{font-size:18px;line-height:1.6;margin:0 auto 28px;max-width:520px}
+.card{background:#ffffffc9;border:1px solid #f4c4d5;border-radius:26px;padding:28px 20px;box-shadow:0 14px 40px #b44e7620;margin:20px auto}
+.envelope{width:190px;height:125px;margin:20px auto 25px;position:relative;background:#f5a8c3;border-radius:8px;box-shadow:0 8px 20px #9b426322;cursor:pointer;display:grid;place-items:center}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9c0d3;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0;transform-origin:top;transition:transform .5s;z-index:2}
+.envelope:after{content:"";position:absolute;inset:0;background:#ec8fb1;clip-path:polygon(0 100%,50% 48%,100% 100%);border-radius:0 0 8px 8px}
+.envelope span{z-index:3;font-size:30px;transition:.3s}
+.envelope.open:before{transform:rotateX(180deg);z-index:0}
+button{border:0;border-radius:999px;padding:13px 22px;background:#c94f83;color:white;font-size:15px;cursor:pointer;box-shadow:0 6px 16px #c94f8340;margin:7px}
+button:hover{filter:brightness(1.05)}
+.hidden{display:none}
+.message{font-size:18px;line-height:1.8;white-space:pre-line}
+.bigflower{font-size:45px;margin:6px}
+.cake{font-size:64px;margin:8px}
+.signature{font-style:italic;font-size:24px;color:#bd4c7b;margin-top:20px}
+.small{font:12px Arial,sans-serif;color:#a56a82;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">A little birthday surprise</div>
+<h1>Happy Birthday,<br>Aarohi! 🌸</h1>
+<p class="subtitle">A tiny corner of the internet, filled with flowers and warm wishes just for you.</p>
+<section class="card" id="start">
+  <div class="bigflower">🌷 🌸 🌷</div>
+  <p>There's a little surprise waiting inside…</p>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open birthday envelope"><span>💌</span></div>
+  <button id="open">Open your surprise</button>
+</section>
+<section class="card hidden" id="wish">
+  <div class="bigflower">💐 🦋 💗</div>
+  <div class="message">May your days bloom with happiness,
+your wishes find their way to you,
+and may you always have reasons to smile.
+
+Have a lovely birthday and a beautiful year ahead! 🌷</div>
+  <div class="cake">🎂</div>
+  <button id="more">One more little surprise</button>
+</section>
+<section class="card hidden" id="last">
+  <div class="bigflower">🌺 🌼 🌺</div>
+  <h2 style="color:#bd4c7b">Keep smiling, Aarohi!</h2>
+  <p class="message">Hope your day is as lovely as these flowers.</p>
+  <div class="signature">— raj</div>
+  <p>💗 🌸 🦋 🌸 💗</p>
+</section>
+<p class="small">Made with warm wishes · raj</p>
+</main>
+<script>
+const env=document.getElementById('env'), open=document.getElementById('open');
+function reveal(){env.classList.add('open');open.textContent='Opened 💗';setTimeout(()=>{document.getElementById('wish').classList.remove('hidden');document.getElementById('wish').scrollIntoView({behavior:'smooth',block:'center'});},450);}
+open.addEventListener('click',reveal);env.addEventListener('click',reveal);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal();}});
+document.getElementById('more').addEventListener('click',()=>{document.getElementById('last').classList.remove('hidden');document.getElementById('last').scrollIntoView({behavior:'smooth',block:'center'});});
+for(let i=0;i<18;i++){const f=document.createElement('div');f.className='flower';f.textContent=['🌸','🌷','💮','✨'][i%4];f.style.left=(Math.random()*100)+'vw';f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(f);}
+</script>
+</body>
+</html>
